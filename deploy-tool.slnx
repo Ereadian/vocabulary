@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/deploy/">
+    <Project Path="deploy/builder/builder.csproj" />
+    <Project Path="deploy/tester/tester.csproj" />
+  </Folder>
+</Solution>
