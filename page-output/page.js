@@ -1,0 +1,108 @@
+
+var vocabulary_collection = [];
+var current_state = 0;
+var current_item = null;
+var remains = 0;
+
+function LoadJsonData(source) {
+    let results = [];
+
+    const dates = Object.keys(source);
+    const date_count = dates.length;
+    for (i = 0; i < date_count; i++) {
+        const date_string = dates[i];
+        const source_item = source[date_string];
+        const names = Object.keys(source_item);
+        const name_count = names.length;
+        for (j = 0; j < name_count; j++) {
+            const name = names[j];
+            if (name.charAt[0] === "#") {
+                console.log("Skip '" + name + "'");
+                continue;
+            }
+
+            const html = source_item[name];
+
+            const date = Date.parse(date_string);
+            const now = Date.now();
+            const MS_PER_DAY = 1000 * 60 * 60 * 24;
+
+            const day_diff = Math.floor(Math.abs(now - date) / MS_PER_DAY);
+            const repeat_count = (day_diff > 30) ? 1 : (day_diff > 5) ? 3 : 5;
+            const final_item = {
+                "date": date,
+                "vocabulary": name,
+                "content": html,
+                "repeat": repeat_count,
+                "count": repeat_count
+            };
+
+            results.push(final_item);
+        }
+    }
+
+    vocabulary_collection = results;
+    remains = results.length;
+}
+
+function StartNewVocabulary() {
+    current_state = 2;
+    $("#content").html("");
+
+    if (remains < 1) {
+        $("#vocabulary").html(" ---- finished ----");
+        return;
+    }
+
+    const initial_position = Math.floor(Math.random() * vocabulary_collection.length);
+    let position = initial_position;
+    current_item = null;
+    do {
+        let item = vocabulary_collection[position];
+        if (item.count > 0) {
+            current_item = item;
+            if (--item.count < 1) {
+                remains--;
+            }
+
+            break;
+        }
+
+        position++;
+        if (position >= vocabulary_collection.length) {
+            position = 0;
+        }
+    } while (position !== initial_position);
+
+    if (current_item) {
+        $("#vocabulary").html(current_item.vocabulary);
+        current_state = 1;
+    }
+}
+
+function ShowContent() {
+    $("#content").html(current_item.content);
+    current_state = 0;
+}
+
+function OnClickBody() {
+    switch (current_state) {
+        case 0:
+            StartNewVocabulary();
+            break;
+        case 1:
+            ShowContent();
+            break;
+        default:
+            remains = vocabulary_collection.length;
+            for (i = 0; i < remains; i++) {
+                const item = vocabulary_collection[i];
+                item.count = item.repeat;
+            }
+
+            current_item = null;
+            current_state = 0;
+            StartNewVocabulary();
+            break;
+    }
+}

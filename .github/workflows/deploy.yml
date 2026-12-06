@@ -46,7 +46,7 @@ jobs:
         run: dotnet test deploy-tool.slnx --no-build -c Release
       # build pages
       - name: run html builder
-        run: ./deploy/builder/bin/Release/net10.0/builder
+        run: ./deploy/builder/bin/Release/net10.0/builder data page-output/data.js
     #deploy page
       - name: Setup Pages
         uses: actions/configure-pages@v5

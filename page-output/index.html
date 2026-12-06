@@ -1,5 +1,21 @@
 <html>
+    <head>
+        <link rel="stylesheet" href="styles.css">
+        <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
+        <script src="data.js"></script>
+        <script src="page.js"></script>
+    </head>
     <body>
-        <h1>vocabulary (placeholder)</h1>
+        <h1>Vocabulary</h1>
+        <div id="vocabulary">click to start.</div>
+        <div id="content"></div>
+        <script>
+        /* <![CDATA[ */
+        $("body").on("click", OnClickBody);
+        $(document).ready(function(){
+            // LoadJsonData(source_data);
+        });
+        /* ]]> */
+        </script>
     </body>
 </html>
