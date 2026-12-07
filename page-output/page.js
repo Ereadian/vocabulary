@@ -11,17 +11,27 @@ function LoadJsonData(source) {
     const date_count = dates.length;
     for (i = 0; i < date_count; i++) {
         const date_string = dates[i];
-        const source_item = source[date_string];
-        const names = Object.keys(source_item);
-        const name_count = names.length;
-        for (j = 0; j < name_count; j++) {
-            const name = names[j];
+        const source_items = source[date_string];
+        const item_count = source_items.length;
+        for (j = 0; j < item_count; j++) {
+            const item = source_items[j];
+            const name = item["English"] ?? "" + item["Chinese"] ?? "";
             if (name.charAt[0] === "#") {
                 console.log("Skip '" + name + "'");
                 continue;
             }
 
-            const html = source_item[name];
+            const translations = item["Translations"];
+            const translations_count = translations.length;
+            let html = "<ul>";
+            for (k = 0; k < translations_count; k++) {
+                const translation_item = translations[k];
+                const key = Object.keys(translation_item)[0];
+                const content = translation_item[key];
+                html += `<li><span class="header">${key}</span>: ${content}</li>`;
+            }
+            html += "</ul>";
+
 
             const date = Date.parse(date_string);
             const now = Date.now();
