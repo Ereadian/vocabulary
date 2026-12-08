@@ -14,6 +14,8 @@
         $("body").on("click", OnClickBody);
         $(document).ready(function(){
             LoadJsonData(source_data);
+            const q = GetUrlQuery();
+            // if (q.length > 0)  alert("key:" + q[0].key + " value: " + q[0].value);
         });
         /* ]]> */
         </script>

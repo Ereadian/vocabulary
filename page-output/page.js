@@ -1,8 +1,42 @@
-
 var vocabulary_collection = [];
 var current_state = 0;
 var current_item = null;
 var remains = 0;
+
+function GetUrlQuery() {
+    const rawQuery = window.location.search;
+    const result = [];
+    if (rawQuery && (rawQuery.length > 0) && (rawQuery.charAt(0) === "?")) {
+        const segments = rawQuery.substring(1).split("&");
+        const segment_count = segments.length;
+        for (let i=0; i<segment_count; i++) {
+            const rawSegment = segments[i].trim();
+            if (rawSegment.length > 0) {
+                const position = rawSegment.indexOf("=");
+                let keyLength = 0;
+                let valueStart = 0;
+                if (position < 0) {
+                    valueStart = keyLength = rawSegment.length;                    
+                }
+                else {
+                    keyLength = position;
+                    valueStart = position + 1;
+                }
+
+                const key = decodeURIComponent(rawSegment.substring(0, keyLength).trim());
+                if (key.length < 1) {
+                    continue;
+                }
+
+                const value = decodeURIComponent(rawSegment.substring(valueStart, rawSegment.length));
+                const item = { "key": key, "value": value};
+                result.push(item);
+            }
+        }
+    }
+
+    return result;
+}
 
 function LoadJsonData(source) {
     let results = [];

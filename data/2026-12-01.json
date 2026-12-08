@@ -1,7 +1,7 @@
 [
     {
         "Chinese": "内卷",
-        "Tags": [],
+        "Tags": ["Buzzword"],
         "Translations": [
             { "Rat race": "字面意思是“老鼠赛跑”。在一个狭小的空间里拼命奔跑，互相倾扎，谁也跑不出去的恶性竞争。例句：I am tired of the corporate rat race. (我厌倦了职场内卷)" },
             { "Cutthroat competition": "指你死我活、极其残酷的竞争。例句：The job market become Cutthroat." },
@@ -13,7 +13,7 @@
     },
     {
         "Chinese": "躺平",
-        "Tags": [],
+        "Tags": ["Buzzword"],
         "Translations": [
             { "Lie flat": "西方媒体专指中国当代年轻人不内卷、低欲望、只维持基本生活的社会文化现象。" },
             { "lying flat": "西方媒体专指中国当代年轻人不内卷、低欲望、只维持基本生活的社会文化现象。" }
